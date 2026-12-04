@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #F7F3FC;
+    --bg-card: #FFFFFF;
+    --bg-lavender-soft: #E9DDF8;
+    --bg-surface-soft: #EFE6FA;
+    --accent-primary: #7139B5;
+    --accent-primary-hover: #5E2D9B;
+    --accent-lavender: #8E5AD1;
+    --accent-pink: #E9C8E8;
+    --accent-yellow: #F3E9A7;
+    --text-primary: #291B39;
+    --text-secondary: #665873;
+    --border-subtle: rgba(113, 57, 181, 0.14);
+    --border-strong: rgba(113, 57, 181, 0.30);
+    --nav-dock-bg: rgba(255, 255, 255, 0.78);
+    --nav-dock-scrolled: rgba(247, 243, 252, 0.90);
+    --shadow-soft: 0 14px 36px -14px rgba(41, 27, 57, 0.14);
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .dark {
+    --bg-canvas: #140D26;
+    --bg-card: #221638;
+    --bg-lavender-soft: #2E1F4A;
+    --bg-surface-soft: #1C1231;
+    --accent-primary: #9864E9;
+    --accent-primary-hover: #AA7BF3;
+    --accent-lavender: #C7A8FA;
+    --accent-pink: #E2A8DC;
+    --accent-yellow: #E8D995;
+    --text-primary: #F8F3FF;
+    --text-secondary: #D3C8E8;
+    --border-subtle: rgba(199, 168, 250, 0.22);
+    --border-strong: rgba(213, 168, 232, 0.42);
+    --nav-dock-bg: rgba(34, 22, 56, 0.82);
+    --nav-dock-scrolled: rgba(20, 13, 38, 0.92);
+    --shadow-soft: 0 20px 46px -14px rgba(5, 2, 16, 0.72);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 280ms ease, color 280ms ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-rtl {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

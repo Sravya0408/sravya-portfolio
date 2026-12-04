@@ -10,7 +10,7 @@ import {Contact} from './components/Contact';
 import {Footer} from './components/Footer';
 import {SeamlessFlowCanvas} from './components/SeamlessFlowCanvas';
 
-const RESUME_PDF_URL = '/assets/aistudio/Sravya_UIUX_f43896ab.pdf';
+const RESUME_PDF_URL = '/assets/aistudio/Sravya_UIUX_d48469a3.pdf';
 
 export default function App() {
   const [heroNotice, setHeroNotice] = useState<string | null>(null);
